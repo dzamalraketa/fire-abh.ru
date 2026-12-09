@@ -33,8 +33,6 @@
     <meta property="og:url" content="https://fire-abh.ru">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:site_name" content="Fire-Abh.ru">
-    <meta property="og:price:amount" content="9000">
-    <meta property="og:price:currency" content="RUB">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -64,6 +62,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/log.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/img/192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="assets/img/512.png">
+    <link rel="apple-touch-icon" href="assets/img/180.png">
 
     <!-- Стили -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -85,8 +84,27 @@
 
 <style>
 .video-container {position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;}
-.video-container iframe {position: absolute; top: 50%; left: 50%; width: 100vw; height: 100vh; min-height: 100vh; min-width: 100vw; transform: translate(-50%, -50%); pointer-events: none;}
+.video-container iframe {position: absolute; top: 50%; left: 50%; width: 100vw; height: 56.25vw; min-height: 100vh; min-width: 177.78vh; transform: translate(-50%, -50%); pointer-events: none;}
 .video-overlay {position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: -1;}
+
+/* Галерея: круглые фото не вылезают из колонки на планшетах */
+.team-member img{max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;}
+
+/* Таймлайн «О нас» */
+.timeline{position:relative;padding:0;list-style:none;}
+.timeline:before{content:"";position:absolute;top:0;bottom:0;left:40px;width:2px;margin-left:-1px;background:rgba(255,152,0,.35);}
+.timeline>li{position:relative;min-height:90px;margin-bottom:40px;}
+.timeline>li:after{content:" ";display:table;clear:both;}
+.timeline>li .timeline-image{position:absolute;z-index:1;left:0;width:80px;height:80px;border:3px solid #FF9800;border-radius:50%;overflow:hidden;background:#111;}
+.timeline>li .timeline-image img{width:100%;height:100%;object-fit:cover;display:block;}
+.timeline>li .timeline-panel{float:right;width:100%;padding:0 20px 0 105px;text-align:left;}
+@media (min-width:992px){
+.timeline:before{left:50%;}
+.timeline>li{min-height:170px;margin-bottom:80px;}
+.timeline>li .timeline-image{left:50%;width:170px;height:170px;margin-left:-85px;}
+.timeline>li .timeline-panel{float:left;width:41%;padding:0 30px 20px 0;text-align:right;}
+.timeline>li.timeline-inverted .timeline-panel{float:right;padding:0 0 20px 30px;text-align:left;}
+}
 </style>
 
     <!-- Yandex.Metrika (оставлена без изменений) -->
@@ -253,7 +271,7 @@
                     <img src="assets/img/192.png" width="82" height="81" style="margin-bottom: -22px; margin-top: -10px;" alt="Логотип Fire-Abh.ru">
                     Fire-Abh.ru
                 </a>
-                <button class="navbar-toggler" type="button" onclick="toggleMobileMenu()" style="border: 1px solid rgba(255,255,255,0.5);">
+                <button class="navbar-toggler" type="button" onclick="toggleMobileMenu()" aria-label="Открыть меню" style="border: 1px solid rgba(255,255,255,0.5);">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <script>
@@ -261,10 +279,12 @@
                     const menu = document.getElementById('navbarResponsive');
                     if (menu) menu.classList.toggle('show');
                 }
-                document.querySelectorAll('#navbarResponsive.nav-link').forEach(link => {
-                    link.addEventListener('click', () => {
-                        const menu = document.getElementById('navbarResponsive');
-                        if (menu && menu.classList.contains('show')) menu.classList.remove('show');
+                document.addEventListener('DOMContentLoaded', function() {
+                    document.querySelectorAll('#navbarResponsive .nav-link').forEach(link => {
+                        link.addEventListener('click', () => {
+                            const menu = document.getElementById('navbarResponsive');
+                            if (menu && menu.classList.contains('show')) menu.classList.remove('show');
+                        });
                     });
                 });
                 </script>
@@ -301,27 +321,27 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <h2 class="text-uppercase" style="font-size: 42px; color: #FF9800;">О нас</h2>
-                    <h3 class="text-muted" style="font-size: 22px; color: #ccc;">Профессиональное огненное шоу в Абхазии</h3>
+                    <h3 style="font-size: 22px; color: #ccc;">Профессиональное огненное шоу в Абхазии</h3>
                 </div>
             </div>
             <div class="row">
                 <div class="col-lg-12">
-                    <ul class="list-group timeline">
-                        <li class="list-group-item" style="background: transparent; border: none;">
+                    <ul class="timeline">
+                        <li>
                             <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/fire/9886.jpg" alt="Профессиональное фаер-шоу в Абхазии — высокий уровень мастерства"></div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading"><h4 style="color: #FF9800;">Профессионализм</h4></div>
                                 <div class="timeline-body"><p style="color: #fff;">За 17 лет выступлений отточили мастерство до совершенства. Каждое огненное шоу в Сухуме, Гагре, Пицунде и других городах Абхазии — это гарантия качества и безопасности. Используем профессиональное оборудование и соблюдаем все меры предосторожности.</p></div>
                             </div>
                         </li>
-                        <li class="list-group-item timeline-inverted" style="background: transparent; border: none;">
+                        <li class="timeline-inverted">
                             <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/fire/draj.jpg" alt="Уникальные огненные номера на мероприятиях в Абхазии"></div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading"><h4 style="color: #FF9800;">Уникальные номера</h4></div>
                                 <div class="timeline-body"><p style="color: #fff;">Индивидуальный подход к каждому выступлению, возможность заказать эксклюзивное шоу. Надежный проверенный реквизит, отточенная техника, танец под специально подобранную музыку.</p></div>
                             </div>
                         </li>
-                        <li class="list-group-item" style="background: transparent; border: none;">
+                        <li>
                             <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/fire/999.jpeg" alt="Яркие эмоции от огненного шоу на свадьбе или корпоративе в Абхазии"></div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading"><h4 style="color: #FF9800;">Невероятные эмоции</h4></div>
@@ -449,7 +469,7 @@
     </section>
 
     <!-- Галерея -->
-    <section class="py-5" style="background: #111;">
+    <section id="gallery" class="py-5" style="background: #111;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 text-center">
@@ -489,10 +509,10 @@
                 
                 <div class="mt-4">
                     <p style="color: #ccc; margin-bottom: 15px;">Свяжитесь удобным способом:</p>
-                    <a href="https://wa.me/+79409318163" class="btn btn-success btn-lg me-2" target="_blank" rel="noopener">
+                    <a href="https://wa.me/79409318163" class="btn btn-success btn-lg me-2" target="_blank" rel="noopener">
                         <i class="fab fa-whatsapp me-1"></i> WhatsApp
                     </a>
-                    <a href="https://t.me/lanasunnysoul" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+                    <a href="https://t.me/lanasunnysoul" class="btn btn-lg" target="_blank" rel="noopener" style="background: #229ED9; border-color: #229ED9; color: #fff;">
                         <i class="fab fa-telegram me-1"></i> Telegram
                     </a>
                 </div>
@@ -512,17 +532,17 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-4 text-center text-md-start">
-                    <span class="copyright"> Fire-Abh.ru 2025</span>
+                    <span class="copyright">© Fire-Abh.ru, 2026</span>
                 </div>
                 <div class="col-md-4 text-center my-3 my-md-0">
                     <ul class="list-inline social-buttons">
                         <li class="list-inline-item">
-                            <a href="https://www.instagram.com/sunnysoul_fire_show__abh/" target="_blank" rel="noopener">
+                            <a href="https://www.instagram.com/sunnysoul_fire_show__abh/" target="_blank" rel="noopener" aria-label="Instagram">
                                 <i class="fab fa-instagram fa-lg" style="color: #E1306C;"></i>
                             </a>
                         </li>
                         <li class="list-inline-item">
-                            <a href="https://vk.com/solnce_sunny" target="_blank" rel="noopener">
+                            <a href="https://vk.com/solnce_sunny" target="_blank" rel="noopener" aria-label="ВКонтакте">
                                 <i class="fab fa-vk fa-lg" style="color: #4C75A3;"></i>
                             </a>
                         </li>
@@ -538,14 +558,14 @@
     <!-- Плавающая кнопка WhatsApp (оставлена без изменений) -->
     <div style="position:fixed;bottom:20px;right:20px;z-index:1000;">
         <div style="position:relative;">
-            <button onclick="toggleMenu()" style="width:60px;height:60px;background:#25D366;color:white;border:none;border-radius:50%;font-size:24px;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+            <button id="whatsappToggle" onclick="toggleMenu()" aria-label="Написать в WhatsApp или Telegram" style="width:60px;height:60px;background:#25D366;color:white;border:none;border-radius:50%;font-size:24px;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.3);">
                 <i class="fab fa-whatsapp"></i>
             </button>
             <div id="whatsappMenu" style="display:none;position:absolute;bottom:70px;right:0;background:white;border-radius:8px;box-shadow:0 5px 15px rgba(0,0,0,0.2);min-width:180px;padding:10px;">
-                <a href="https://wa.me/+79409318163" target="_blank" style="display:block;padding:10px 15px;color:#333;text-decoration:none;" rel="noopener">
+                <a href="https://wa.me/79409318163" target="_blank" style="display:block;padding:10px 15px;color:#333;text-decoration:none;" rel="noopener">
                     <i class="fab fa-whatsapp" style="color:#25D366;margin-right:10px;"></i>WhatsApp
                 </a>
-                <a href="https://t.me/LanaSunnySoul" target="_blank" style="display:block;padding:10px 15px;color:#333;text-decoration:none;" rel="noopener">
+                <a href="https://t.me/lanasunnysoul" target="_blank" style="display:block;padding:10px 15px;color:#333;text-decoration:none;" rel="noopener">
                     <i class="fab fa-telegram" style="color:#0088cc;margin-right:10px;"></i>Telegram
                 </a>
             </div>
@@ -558,7 +578,7 @@
     }
     document.addEventListener('click', function(event) {
         var menu = document.getElementById('whatsappMenu');
-        var button = event.target.closest('button');
+        var button = event.target.closest('#whatsappToggle');
         if (!menu.contains(event.target) &&!button) {
             menu.style.display = 'none';
         }
@@ -580,7 +600,7 @@
                     const targetElement = document.querySelector(targetId);
                     if(targetElement) {
                         window.scrollTo({
-                            top: targetElement.offsetTop - 70,
+                            top: targetElement.offsetTop - (document.getElementById('mainNav')?.offsetHeight || 70),
                             behavior: 'smooth'
                         });
                     }
